@@ -1,0 +1,55 @@
+{
+  "id": "scenario_4",
+  "name": "Scenario 4 — Operator Heavy",
+  "description": "KPN dominates the Bengaluru→Kochi fleet (8 of 10 buses). Operator weight doubled to 2.0 — tuning this vs 1.0 produces visibly different scheduling.",
+  "route": {
+    "origin": "Bengaluru",
+    "destination": "Kochi",
+    "segments": [
+      {"from": "Bengaluru", "to": "A", "distance_km": 100},
+      {"from": "A",         "to": "B", "distance_km": 120},
+      {"from": "B",         "to": "C", "distance_km": 100},
+      {"from": "C",         "to": "D", "distance_km": 120},
+      {"from": "D",         "to": "Kochi", "distance_km": 100}
+    ],
+    "charging_stations": ["A", "B", "C", "D"]
+  },
+  "physical": {
+    "battery_range_km": 240,
+    "charge_time_min": 25,
+    "speed_kmh": 60
+  },
+  "stations": {
+    "A": {"charger_count": 1},
+    "B": {"charger_count": 1},
+    "C": {"charger_count": 1},
+    "D": {"charger_count": 1}
+  },
+  "weights": {
+    "individual": 1.0,
+    "operator":   2.0,
+    "overall":    1.0
+  },
+  "buses": [
+    {"id": "bus-BK-01", "operator": "kpn",      "direction": "BK", "departure_time": "19:00"},
+    {"id": "bus-BK-02", "operator": "kpn",      "direction": "BK", "departure_time": "19:15"},
+    {"id": "bus-BK-03", "operator": "kpn",      "direction": "BK", "departure_time": "19:30"},
+    {"id": "bus-BK-04", "operator": "kpn",      "direction": "BK", "departure_time": "19:45"},
+    {"id": "bus-BK-05", "operator": "kpn",      "direction": "BK", "departure_time": "20:00"},
+    {"id": "bus-BK-06", "operator": "kpn",      "direction": "BK", "departure_time": "20:15"},
+    {"id": "bus-BK-07", "operator": "kpn",      "direction": "BK", "departure_time": "20:30"},
+    {"id": "bus-BK-08", "operator": "kpn",      "direction": "BK", "departure_time": "20:45"},
+    {"id": "bus-BK-09", "operator": "freshbus", "direction": "BK", "departure_time": "21:00"},
+    {"id": "bus-BK-10", "operator": "flixbus",  "direction": "BK", "departure_time": "21:15"},
+    {"id": "bus-KB-01", "operator": "freshbus", "direction": "KB", "departure_time": "19:00"},
+    {"id": "bus-KB-02", "operator": "flixbus",  "direction": "KB", "departure_time": "19:15"},
+    {"id": "bus-KB-03", "operator": "kpn",      "direction": "KB", "departure_time": "19:30"},
+    {"id": "bus-KB-04", "operator": "freshbus", "direction": "KB", "departure_time": "19:45"},
+    {"id": "bus-KB-05", "operator": "flixbus",  "direction": "KB", "departure_time": "20:00"},
+    {"id": "bus-KB-06", "operator": "kpn",      "direction": "KB", "departure_time": "20:15"},
+    {"id": "bus-KB-07", "operator": "freshbus", "direction": "KB", "departure_time": "20:30"},
+    {"id": "bus-KB-08", "operator": "flixbus",  "direction": "KB", "departure_time": "20:45"},
+    {"id": "bus-KB-09", "operator": "kpn",      "direction": "KB", "departure_time": "21:00"},
+    {"id": "bus-KB-10", "operator": "freshbus", "direction": "KB", "departure_time": "21:15"}
+  ]
+}
